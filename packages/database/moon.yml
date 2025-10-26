@@ -1,0 +1,28 @@
+type: "library"
+
+dependsOn:
+  - "api-contracts"
+
+fileGroups:
+  schemas:
+    - "src/schema/**/*"
+
+tasks:
+  generate:
+    command: "drizzle-kit generate"
+    inputs:
+      - "@group(schemas)"
+      - "drizzle.config.ts"
+    outputs:
+      - "migrations"
+    local: true
+
+  migrate:
+    command: "drizzle-kit migrate"
+    deps:
+      - "~:generate"
+    local: true
+
+  studio:
+    command: "drizzle-kit studio"
+    local: true

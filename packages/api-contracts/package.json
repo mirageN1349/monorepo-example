@@ -1,0 +1,23 @@
+{
+  "name": "@repo/api-contracts",
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./src/index.ts"
+    },
+    "./contracts": {
+      "import": "./dist/contracts/index.js",
+      "types": "./src/contracts/index.ts"
+    }
+  },
+  "scripts": {},
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.41"
+  },
+  "packageManager": "pnpm@10.19.0",
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*"
+  }
+}

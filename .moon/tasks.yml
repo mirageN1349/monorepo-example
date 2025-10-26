@@ -1,0 +1,74 @@
+# Global file groups shared across all projects
+fileGroups:
+  sources:
+    - 'src/**/*'
+  configs:
+    - 'tsconfig.json'
+    - '*.config.ts'
+    - '*.config.js'
+  tests:
+    - 'tests/**/*'
+    - '**/*.test.ts'
+    - '**/*.spec.ts'
+  lintable:
+    - 'src/**/*.{ts,tsx,js,jsx}'
+    - '*.{ts,tsx,js,jsx}'
+  formattable:
+    - 'src/**/*.{ts,tsx,js,jsx,json,md}'
+    - '*.{ts,tsx,js,jsx,json,md}'
+
+# Global tasks inherited by all projects
+tasks:
+  typecheck:
+    command: 'tsc --noEmit'
+    inputs:
+      - '@group(sources)'
+      - '@group(configs)'
+
+  lint:
+    command: 'biome lint .'
+    inputs:
+      - '@group(lintable)'
+      - 'biome.json'
+    options:
+      cache: true
+      runInCI: true
+
+  lint-fix:
+    command: 'biome lint --write .'
+    inputs:
+      - '@group(lintable)'
+      - 'biome.json'
+    local: true
+
+  format:
+    command: 'biome format .'
+    inputs:
+      - '@group(formattable)'
+      - 'biome.json'
+    options:
+      cache: true
+      runInCI: true
+
+  format-fix:
+    command: 'biome format --write .'
+    inputs:
+      - '@group(formattable)'
+      - 'biome.json'
+    local: true
+
+  check:
+    command: 'biome check .'
+    inputs:
+      - '@group(formattable)'
+      - 'biome.json'
+    options:
+      cache: true
+      runInCI: true
+
+  check-fix:
+    command: 'biome check --write .'
+    inputs:
+      - '@group(formattable)'
+      - 'biome.json'
+    local: true

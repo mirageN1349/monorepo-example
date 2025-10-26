@@ -1,0 +1,22 @@
+{
+  "name": "@repo/database",
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema/index.ts"
+  },
+  "scripts": {},
+  "dependencies": {
+    "@repo/api-contracts": "workspace:*",
+    "drizzle-orm": "^0.44.7",
+    "postgres": "^3.4.7"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^24.9.1",
+    "drizzle-kit": "^0.31.5",
+    "typescript": "^5.9.3"
+  },
+  "packageManager": "pnpm@10.19.0"
+}

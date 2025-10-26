@@ -1,0 +1,10 @@
+type: 'library'
+
+tasks:
+  build:
+    command: 'tsc'
+    inputs:
+      - '@group(sources)'
+      - '@group(configs)'
+    outputs:
+      - 'dist'
