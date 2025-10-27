@@ -1,0 +1,4 @@
+# TypeScript configuration package (no TypeScript files)
+tasks:
+  typecheck:
+    command: 'echo "No TypeScript files to check"'

@@ -1,0 +1,19 @@
+services:
+  bazel-remote:
+    image: buchgr/bazel-remote-cache:latest
+    container_name: moon-cache-server
+    ports:
+      - '9092:9092'
+      - '8080:8080'
+    command:
+      - --dir=/data
+      - --max_size=5
+      - --storage_mode=uncompressed
+      - --grpc_address=0.0.0.0:9092
+      - --http_address=0.0.0.0:8080
+    restart: unless-stopped
+    volumes:
+      - bazel-cache-data:/data
+
+volumes:
+  bazel-cache-data:

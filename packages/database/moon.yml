@@ -1,28 +1,35 @@
-type: "library"
+type: 'library'
 
 dependsOn:
-  - "api-contracts"
+  - 'api-contracts'
 
 fileGroups:
   schemas:
-    - "src/schema/**/*"
+    - 'src/schema/**/*'
 
 tasks:
   generate:
-    command: "drizzle-kit generate"
+    command: 'pnpm drizzle-kit generate'
     inputs:
-      - "@group(schemas)"
-      - "drizzle.config.ts"
+      - '@group(schemas)'
+      - 'drizzle.config.ts'
     outputs:
-      - "migrations"
+      - 'drizzle'
+    local: true
+
+  push:
+    command: 'pnpm drizzle-kit push'
+    inputs:
+      - '@group(schemas)'
+      - 'drizzle.config.ts'
     local: true
 
   migrate:
-    command: "drizzle-kit migrate"
+    command: 'pnpm drizzle-kit migrate'
     deps:
-      - "~:generate"
+      - '~:generate'
     local: true
 
   studio:
-    command: "drizzle-kit studio"
+    command: 'pnpm drizzle-kit studio'
     local: true

@@ -2,3 +2,36 @@
 # moon
 .moon/cache
 .moon/docker
+.moon/workspace.local.yml
+
+# TypeScript
+*.tsbuildinfo
+
+# Dependencies
+node_modules
+
+# Build outputs
+dist
+build
+.next
+.turbo
+
+# Environment
+.env
+.env.local
+.env*.local
+.env.cache
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea
+
+# Environment variables
+.env
+.env.local
+.env.*.local

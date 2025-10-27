@@ -1,0 +1,4 @@
+# Web application (empty for now)
+tasks:
+  typecheck:
+    command: 'echo "No TypeScript files to check"'

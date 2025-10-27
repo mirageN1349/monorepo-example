@@ -1,4 +1,4 @@
-import { FastifyInstance, FastifyError, FastifyRequest, FastifyReply } from 'fastify';
+import type { FastifyInstance, FastifyError, FastifyRequest, FastifyReply } from 'fastify';
 import { AppError } from '@/shared/lib';
 import fp from 'fastify-plugin';
 import * as Sentry from '@sentry/node';

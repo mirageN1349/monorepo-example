@@ -1,12 +1,21 @@
 # https://moonrepo.dev/docs/config/workspace
-$schema: "./cache/schemas/workspace.json"
-
-# extends: './shared/workspace.yml'
+$schema: './cache/schemas/workspace.json'
 
 projects:
-  - "apps/*"
-  - "packages/*"
+  - 'apps/*'
+  - 'packages/*'
 
 vcs:
-  manager: "git"
-  defaultBranch: "master"
+  manager: 'git'
+  defaultBranch: 'main'
+  hooks:
+    pre-commit:
+      - 'moon run :lint-fix'
+      - 'git add .'
+      - 'moon run :typecheck'
+
+# Remote cache configuration
+# Dev: localhost Docker (default)
+# Prod: override with MOON_REMOTE_HOST env var (see .env.example)
+unstable_remote:
+  host: 'grpc://localhost:9092'

@@ -1,4 +1,4 @@
-import { FastifyInstance } from 'fastify';
+import type { FastifyInstance } from 'fastify';
 import fastifySensible from '@fastify/sensible';
 import fp from 'fastify-plugin';
 

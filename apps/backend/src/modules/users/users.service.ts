@@ -1,7 +1,7 @@
-import { FastifyInstance } from 'fastify';
+import type { FastifyInstance } from 'fastify';
 import { eq, ilike, or, sql } from 'drizzle-orm';
 import { users } from '@repo/database';
-import { CreateUser, UpdateUser, ListUsersQuery } from '@repo/api-contracts';
+import type { CreateUser, UpdateUser, ListUsersQuery } from '@repo/api-contracts';
 import { NotFoundError } from '@/shared/lib/errors';
 import { randomUUID } from 'node:crypto';
 
@@ -11,7 +11,7 @@ export class UsersService {
   async list(query: ListUsersQuery) {
     const { limit = 10, offset = 0, search } = query;
 
-    let whereClause = undefined;
+    let whereClause: ReturnType<typeof or> | undefined ;
     if (search) {
       whereClause = or(ilike(users.name, `%${search}%`), ilike(users.email, `%${search}%`));
     }

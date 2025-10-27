@@ -20,7 +20,7 @@ fileGroups:
 # Global tasks inherited by all projects
 tasks:
   typecheck:
-    command: 'tsc --noEmit'
+    command: 'pnpm exec tsc --noEmit'
     inputs:
       - '@group(sources)'
       - '@group(configs)'

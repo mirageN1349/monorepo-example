@@ -1,37 +1,49 @@
 import { type Static, Type } from '@sinclair/typebox';
-import { UserRole } from '../enums/user.enums';
 
 export const UserSchema = Type.Object({
-  id: Type.String({ format: 'uuid' }),
+  id: Type.String(),
+  name: Type.String(),
   email: Type.String({ format: 'email' }),
-  name: Type.String({ minLength: 1, maxLength: 255 }),
-  role: Type.Enum(UserRole),
   emailVerified: Type.Boolean(),
-  phoneNumber: Type.Union([Type.String({ maxLength: 50 }), Type.Null()]),
-  birthDate: Type.Union([Type.String({ format: 'date' }), Type.Null()]),
-  avatar: Type.Union([Type.String({ format: 'uri', maxLength: 500 }), Type.Null()]),
+  avatarUrl: Type.Optional(Type.String()),
   createdAt: Type.String({ format: 'date-time' }),
   updatedAt: Type.String({ format: 'date-time' }),
 });
 
 export const CreateUserSchema = Type.Object({
-  email: Type.String({ format: 'email' }),
   name: Type.String({ minLength: 1, maxLength: 255 }),
-  password: Type.String({ minLength: 8 }),
-  role: Type.Optional(Type.Enum(UserRole)),
-  phoneNumber: Type.Optional(Type.String({ maxLength: 50 })),
-  birthDate: Type.Optional(Type.String({ format: 'date' })),
-  avatar: Type.Optional(Type.String({ format: 'uri', maxLength: 500 })),
+  email: Type.String({ format: 'email' }),
+  avatarUrl: Type.Optional(Type.String({ format: 'uri' })),
 });
 
-export const UpdateUserSchema = Type.Partial(Type.Omit(CreateUserSchema, ['password', 'email']));
+export const UpdateUserSchema = Type.Partial(
+  Type.Object({
+    name: Type.String({ minLength: 1, maxLength: 255 }),
+    email: Type.String({ format: 'email' }),
+    avatarUrl: Type.String({ format: 'uri' }),
+  }),
+);
 
-export const ChangePasswordSchema = Type.Object({
-  currentPassword: Type.String(),
-  newPassword: Type.String({ minLength: 8 }),
+export const RequestUserParamSchema = Type.Object({
+  id: Type.String({ minLength: 1 }),
 });
 
-export type UserDto = Static<typeof UserSchema>;
-export type CreateUserDto = Static<typeof CreateUserSchema>;
-export type UpdateUserDto = Static<typeof UpdateUserSchema>;
-export type ChangePasswordDto = Static<typeof ChangePasswordSchema>;
+export const ListUsersQuerySchema = Type.Object({
+  limit: Type.Optional(Type.Number({ minimum: 1, maximum: 100, default: 10 })),
+  offset: Type.Optional(Type.Number({ minimum: 0, default: 0 })),
+  search: Type.Optional(Type.String()),
+});
+
+export const UsersListResponseSchema = Type.Object({
+  data: Type.Array(UserSchema),
+  total: Type.Number(),
+  limit: Type.Number(),
+  offset: Type.Number(),
+});
+
+export type User = Static<typeof UserSchema>;
+export type CreateUser = Static<typeof CreateUserSchema>;
+export type UpdateUser = Static<typeof UpdateUserSchema>;
+export type UserIdParam = Static<typeof RequestUserParamSchema>;
+export type ListUsersQuery = Static<typeof ListUsersQuerySchema>;
+export type UsersList = Static<typeof UsersListResponseSchema>;

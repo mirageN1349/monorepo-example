@@ -1,20 +1,25 @@
-import type { CreateUserDto, UpdateUserDto, UserDto } from '@repo/api-contracts';
+import type { User, CreateUser, UpdateUser, ListUsersQuery, UsersList } from '@repo/api-contracts';
 
 import { httpClient } from './base';
 
 export const usersApi = {
-  async getById(id: string): Promise<UserDto> {
-    const { data } = await httpClient.get<UserDto>(`/users/${id}`);
+  async list(params?: ListUsersQuery): Promise<UsersList> {
+    const { data } = await httpClient.get<UsersList>('/users', { params });
     return data;
   },
 
-  async create(dto: CreateUserDto): Promise<UserDto> {
-    const { data } = await httpClient.post<UserDto>('/users', dto);
+  async getById(id: string): Promise<User> {
+    const { data } = await httpClient.get<User>(`/users/${id}`);
     return data;
   },
 
-  async update(id: string, dto: UpdateUserDto): Promise<UserDto> {
-    const { data } = await httpClient.patch<UserDto>(`/users/${id}`, dto);
+  async create(dto: CreateUser): Promise<User> {
+    const { data } = await httpClient.post<User>('/users', dto);
+    return data;
+  },
+
+  async update(id: string, dto: UpdateUser): Promise<User> {
+    const { data } = await httpClient.patch<User>(`/users/${id}`, dto);
     return data;
   },
 

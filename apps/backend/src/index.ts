@@ -1,5 +1,5 @@
 import fastify from 'fastify';
-import { TypeBoxTypeProvider, TypeBoxValidatorCompiler } from '@fastify/type-provider-typebox';
+import { type TypeBoxTypeProvider, TypeBoxValidatorCompiler } from '@fastify/type-provider-typebox';
 import autoLoad from '@fastify/autoload';
 import { join } from 'node:path';
 import * as Sentry from '@sentry/node';

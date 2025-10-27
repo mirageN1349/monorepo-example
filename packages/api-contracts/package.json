@@ -2,15 +2,12 @@
   "name": "@repo/api-contracts",
   "version": "0.0.1",
   "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
   "exports": {
-    ".": {
-      "import": "./dist/index.js",
-      "types": "./src/index.ts"
-    },
-    "./contracts": {
-      "import": "./dist/contracts/index.js",
-      "types": "./src/contracts/index.ts"
-    }
+    ".": "./src/index.ts",
+    "./contracts": "./src/contracts/index.ts",
+    "./enums": "./src/enums/index.ts"
   },
   "scripts": {},
   "dependencies": {
