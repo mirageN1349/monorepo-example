@@ -1,33 +1,24 @@
-type: "application"
+type: 'application'
 
-fileGroups:
-  app:
-    - "pages/**/*"
-    - "next-env.d.ts"
-    - "next.config.*"
+dependsOn:
+  - 'database'
+  - 'api-contracts'
 
 tasks:
   build:
-    command: "next build"
+    command: 'pnpm tsc'
     inputs:
-      - "@group(app)"
-      - "@group(sources)"
-
-  # export:
-  #   command: 'next export -o ./build'
-  #   deps:
-  #     - 'build'
-  #   inputs:
-  #     - '@group(app)'
-  #     - '@group(sources)'
-  #   outputs:
-  #     - '.next'
-  #     - 'build'
+      - '@group(sources)'
+      - '@group(configs)'
+    outputs:
+      - 'dist'
 
   dev:
-    command: "next dev"
+    command: 'pnpm tsx watch src/index.ts'
     local: true
 
   start:
-    command: "next start"
+    command: 'node dist/index.js'
+    deps:
+      - '~:build'
     local: true
