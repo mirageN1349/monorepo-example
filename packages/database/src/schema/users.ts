@@ -1,5 +1,5 @@
-import { UserRole } from '@repo/api-contracts'
-import { boolean, pgTable, timestamp, uuid, varchar } from 'drizzle-orm/pg-core'
+import { UserRole } from '@repo/api-contracts';
+import { boolean, pgTable, timestamp, uuid, varchar } from 'drizzle-orm/pg-core';
 
 export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -13,8 +13,8 @@ export const users = pgTable('users', {
   avatar: varchar('avatar', { length: 500 }),
   createdAt: timestamp('created_at', { mode: 'date' }).defaultNow().notNull(),
   updatedAt: timestamp('updated_at', { mode: 'date' }).defaultNow().notNull(),
-})
+});
 
 // Типы для использования в бэкенде
-export type DbUser = typeof users.$inferSelect
-export type NewDbUser = typeof users.$inferInsert
+export type DbUser = typeof users.$inferSelect;
+export type NewDbUser = typeof users.$inferInsert;

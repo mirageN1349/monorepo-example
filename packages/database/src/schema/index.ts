@@ -1,5 +1,5 @@
 // Export all Drizzle schemas
-export * from './users'
+export * from './users';
 
 // You can add more schemas here:
 // export * from './appointments';

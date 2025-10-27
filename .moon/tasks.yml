@@ -26,49 +26,46 @@ tasks:
       - '@group(configs)'
 
   lint:
-    command: 'biome lint .'
+    command: 'pnpm biome lint .'
     inputs:
       - '@group(lintable)'
-      - 'biome.json'
+      - '/biome.json'
     options:
       cache: true
-      runInCI: true
 
   lint-fix:
-    command: 'biome lint --write .'
+    command: 'pnpm biome lint --write .'
     inputs:
       - '@group(lintable)'
-      - 'biome.json'
+      - '/biome.json'
     local: true
 
   format:
-    command: 'biome format .'
+    command: 'pnpm biome format .'
     inputs:
       - '@group(formattable)'
-      - 'biome.json'
+      - '/biome.json'
     options:
       cache: true
-      runInCI: true
 
   format-fix:
-    command: 'biome format --write .'
+    command: 'pnpm biome format --write .'
     inputs:
       - '@group(formattable)'
-      - 'biome.json'
+      - '/biome.json'
     local: true
 
   check:
-    command: 'biome check .'
+    command: 'pnpm biome check .'
     inputs:
       - '@group(formattable)'
-      - 'biome.json'
+      - '/biome.json'
     options:
       cache: true
-      runInCI: true
 
   check-fix:
-    command: 'biome check --write .'
+    command: 'pnpm biome check --write .'
     inputs:
       - '@group(formattable)'
-      - 'biome.json'
+      - '/biome.json'
     local: true

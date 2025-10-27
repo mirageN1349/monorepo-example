@@ -4,5 +4,5 @@ export enum UserRole {
   Admin = 'admin',
 }
 
-export const USER_ROLES = ['patient', 'doctor', 'admin'] as const
-export type UserRoleType = (typeof USER_ROLES)[number]
+export const USER_ROLES = ['patient', 'doctor', 'admin'] as const;
+export type UserRoleType = (typeof USER_ROLES)[number];
